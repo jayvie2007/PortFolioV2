@@ -4,6 +4,7 @@ import { StarBackground } from "../components/StarBackground"
 import { ThemeToggle } from "../components/ThemeToggle"
 import { AboutSection } from "../components/AboutSection"
 import { SkillsSection } from "../components/SkillsSection"
+import { ProjectSection } from "../components/ProjectSection"
 
 
 export const Home = () => {
@@ -17,6 +18,7 @@ export const Home = () => {
                 <HeroSection />
                 <AboutSection />
                 <SkillsSection />
+                <ProjectSection />
             </main>
         </div>
     )
