@@ -21,7 +21,7 @@ const navItems = [
     },
     {
         name: "Contact",
-        href: "#contant",
+        href: "#contact",
     },
 ]
 
