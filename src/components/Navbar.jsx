@@ -49,8 +49,8 @@ export const Navbar = () => {
                     href="#hero"
                 >
                     <span href className="relative z-10">
-                        <span className="text-glow text-foreground"> JevTheDev </span>
-                        Portfolio
+                        <span className="text-glow text-foreground"> Jev</span>
+                        TheDev
                     </span>
                 </a>
 
