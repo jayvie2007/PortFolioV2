@@ -13,18 +13,33 @@ const skills = [
         category: "Frontend",
     },
     {
+        name: "Django Templates",
+        level: 70,
+        category: "Frontend",
+    },
+    {
         name: "React",
         level: 70,
         category: "Frontend",
     },
     {
-        name: "Taildwind CSS",
+        name: "Tailwind CSS",
         level: 80,
         category: "Frontend",
     },
     {
         name: "Next.js",
-        level: 95,
+        level: 80,
+        category: "Frontend",
+    },
+    {
+        name: "Vite",
+        level: 60,
+        category: "Frontend",
+    },
+    {
+        name: "VB.NET (WinForms) ",
+        level: 60,
         category: "Frontend",
     },
 
@@ -39,24 +54,49 @@ const skills = [
         category: "Backend",
     },
     {
+        name: "Stytch",
+        level: 60,
+        category: "Backend",
+    },
+    {
         name: "PostgreSQL",
-        level: 95,
+        level: 80,
         category: "Backend",
     },
     {
         name: "MySQL",
-        level: 95,
+        level: 80,
+        category: "Backend",
+    },
+    {
+        name: "Firebase",
+        level: 70,
+        category: "Backend",
+    },
+    {
+        name: "Supabase",
+        level: 60,
         category: "Backend",
     },
 
     {
         name: "Docker",
-        level: 95,
+        level: 60,
         category: "Tools",
     },
     {
         name: "Github",
-        level: 95,
+        level: 80,
+        category: "Tools",
+    },
+    {
+        name: "Postman",
+        level: 75,
+        category: "Tools",
+    },
+    {
+        name: "Blender",
+        level: 60,
         category: "Tools",
     },
 ]
