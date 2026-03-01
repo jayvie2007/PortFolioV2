@@ -23,7 +23,7 @@ const projects = [
     githubUrl: "https://github.com/jayvie2007/BuraindoCapstone",
   },
   {
-    id: 2,
+    id: 3,
     title: "Farmcycle",
     description: "An automated aquaponics",
     image: "/projects/project6.jpg",
@@ -32,7 +32,7 @@ const projects = [
     githubUrl: "https://github.com/jayvie2007/Farmcycle",
   },
   {
-    id: 3,
+    id: 4,
     title: "Jresto",
     description: "A web application food selling system using django templates",
     image: "/projects/project3.png",
@@ -41,7 +41,7 @@ const projects = [
     githubUrl: "https://github.com/jayvie2007/restoDjango",
   },
   {
-    id: 4,
+    id: 5,
     title: "Inventory Management System",
     description:
       "Track stock movements, manage suppliers, and optimize your warehouse operations",
@@ -51,13 +51,22 @@ const projects = [
     githubUrl: "https://github.com/jayvie2007/InventoryManagementSystem",
   },
   {
-    id: 5,
+    id: 6,
     title: "Money Tracker",
     description: "Effortlessly manage and monitor your money movements.",
     image: "/projects/project5.png",
     tags: ["TailwindCSS", "Nextjs", "Supabase"],
     demoUrl: "https://jtd-moneytracker.vercel.app/",
     githubUrl: "https://github.com/jayvie2007/MoneyTracker",
+  },
+  {
+    id: 6,
+    title: "Coffee Shop",
+    description: "Simplified viewing for coffee shops which display menu",
+    image: "/projects/project7.png",
+    tags: ["TailwindCSS", "Nextjs"],
+    demoUrl: "https://coffee-shop-three-weld.vercel.app/",
+    githubUrl: "https://github.com/jayvie2007/CoffeeShop",
   },
 ];
 
