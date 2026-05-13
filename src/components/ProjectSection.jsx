@@ -60,13 +60,31 @@ const projects = [
     githubUrl: "https://github.com/jayvie2007/MoneyTracker",
   },
   {
-    id: 6,
+    id: 7,
     title: "Coffee Shop",
     description: "Simplified viewing for coffee shops which display menu",
     image: "/projects/project7.png",
     tags: ["TailwindCSS", "Nextjs"],
     demoUrl: "https://coffee-shop-three-weld.vercel.app/",
     githubUrl: "https://github.com/jayvie2007/CoffeeShop",
+  },
+  {
+    id: 8,
+    title: "Easethetics — Clinic Management System",
+    description: "Developed and maintained a cloud-based clinic management system built for aesthetic, cosmetic, dermatology clinics, and MedSpas. The platform streamlines daily clinic operations through integrated appointment scheduling, POS transactions, patient management, inventory tracking, employee management, reporting, and multi-branch operations.",
+    image: "/projects/project8.png",
+    tags: ["Python", "Django", "HTML", "CSS", "Javascript"],
+    demoUrl: "https://easethetics.ph//",
+    githubUrl: "#",
+  },
+  {
+    id: 9,
+    title: "Easemart",
+    description: "Developed and maintained a full-stack cross-border ecommerce platform for the medical aesthetics industry, focused on Korean beauty and clinic products. The platform supports large-scale product management, procurement workflows, membership systems, mobile commerce, and international distribution operations.",
+    image: "/projects/project9.png",
+    tags: ["Nextjs", "TailwindCSS"],
+    demoUrl: "https://shop.easemart.kr/",
+    githubUrl: "#",
   },
 ];
 
