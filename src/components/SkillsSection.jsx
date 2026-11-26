@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { cn } from "../lib/utils";
+import { SectionHeading, SectionEnd } from "./CodeWindow";
 
 const skills = [
   {
@@ -139,58 +140,87 @@ const categories = [
   "Tools",
 ];
 
+const BAR_CELLS = 20;
+
+const AsciiBar = ({ level }) => {
+  const filled = Math.round((level / 100) * BAR_CELLS);
+  return (
+    <span className="whitespace-pre">
+      <span className="text-muted-foreground">[</span>
+      <span className="text-primary">{"█".repeat(filled)}</span>
+      <span className="text-muted-foreground/40">
+        {"░".repeat(BAR_CELLS - filled)}
+      </span>
+      <span className="text-muted-foreground">]</span>
+    </span>
+  );
+};
+
 export const SkillsSection = () => {
-  const [activeCategory, setActivateCategory] = useState("All");
+  const [activeCategory, setActiveCategory] = useState("All");
 
   const filteredSkills = skills.filter(
     (skill) => activeCategory === "All" || skill.category === activeCategory,
   );
 
+  const fileName = (c) => (c === "All" ? "all" : c.toLowerCase()) + ".json";
+
   return (
-    <section id="skills" className="py-24 px-4 relative bg-secondary/30">
+    <section id="skills" className="py-24 px-4 relative">
       <div className="container mx-auto max-w-5xl">
-        <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center">
-          My <span className="text-primary"> Skills </span>
-        </h2>
+        <SectionHeading index="02" name="skills" comment="what i work with" />
 
-        <div className="flex flex-wrap justify-center gap-4 mb-12">
-          {categories.map((category, key) => (
-            <button
-              key={key}
-              onClick={() => setActivateCategory(category)}
-              className={cn(
-                "px-5 py-2 rounded-full transition-colors duration-300 cursor-pointer",
-                activeCategory === category
-                  ? "bg-primary text-primary-foreground"
-                  : "bg-secondary/70 text-foreground hover:bd-secondary",
-              )}
-            >
-              {category}
-            </button>
-          ))}
-        </div>
+        <div className="window">
+          {/* Editor tabs */}
+          <div
+            role="tablist"
+            className="flex overflow-x-auto bg-titlebar border-b border-border font-mono text-xs"
+          >
+            {categories.map((category) => (
+              <button
+                key={category}
+                role="tab"
+                aria-selected={activeCategory === category}
+                onClick={() => setActiveCategory(category)}
+                className={cn(
+                  "px-4 py-2.5 border-r border-border whitespace-nowrap transition-colors cursor-pointer",
+                  activeCategory === category
+                    ? "bg-card text-foreground shadow-[inset_0_2px_0_var(--primary)]"
+                    : "text-muted-foreground hover:text-foreground",
+                )}
+              >
+                {fileName(category)}
+              </button>
+            ))}
+          </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols2 lg:grid-cols-3 gap-3">
-          {filteredSkills.map((skill, key) => (
-            <div
-              key={key}
-              className="bg-card p-6 rounded-lg shadow-xs card-hover"
-            >
-              <div className="text-left mb-4">
-                <h3 className="font-semibold text-lg">{skill.name}</h3>
-              </div>
-
-              <div className="w-full bg-secondary/50 h-2 rounded-full overflow-hidden">
+          <div className="p-5 font-mono text-[13px] md:text-sm text-left overflow-x-auto">
+            <p className="text-muted-foreground mb-2">[</p>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-10">
+              {filteredSkills.map((skill) => (
                 <div
-                  className="bg-primary h-2 rounded-full origin-left animate-[grow_1.5s_ease_out]"
-                  style={{ width: skill.level + "%" }}
-                />
-              </div>
-
-              <div className="text-right mt-1">{skill.level}%</div>
+                  key={skill.name}
+                  className="flex items-center justify-between gap-4 py-1.5 pl-4 rounded hover:bg-secondary/60"
+                >
+                  <span className="text-syn-string truncate">
+                    "{skill.name.trim()}"
+                  </span>
+                  <span className="flex items-center gap-3 shrink-0">
+                    <span className="hidden sm:inline">
+                      <AsciiBar level={skill.level} />
+                    </span>
+                    <span className="text-syn-number w-10 text-right">
+                      {skill.level}%
+                    </span>
+                  </span>
+                </div>
+              ))}
             </div>
-          ))}
+            <p className="text-muted-foreground mt-2">]</p>
+          </div>
         </div>
+
+        <SectionEnd />
       </div>
     </section>
   );

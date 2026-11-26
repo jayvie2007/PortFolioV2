@@ -1,4 +1,5 @@
 import { ArrowRight, ExternalLink, Github } from "lucide-react";
+import { SectionHeading, SectionEnd } from "./CodeWindow";
 
 const projects = [
   {
@@ -39,11 +40,11 @@ const projects = [
   },
   {
     id: 5,
-    title: "Finflow",
-    description: "Effortlessly manage and monitor your financial transactions with ease. Track expenses and income in real time, with support for installment billing, payment terms, and due date management to ensure accurate and timely financial tracking.",
+    title: "FinFlow",
+    description: "Your money, in motion. A financial command center for accounts, transactions, bills and budgets, with real-time balance updates across every account, row-level data isolation, recurring automation, installment billing and reports. Includes a demo account preloaded with six months of sample data.",
     image: "/projects/project12.png",
     tags: ["TailwindCSS", "Nextjs", "Supabase"],
-    demoUrl: "https://jtd-finflow.vercel.app/dashboard/",
+    demoUrl: "https://jtd-finflow.vercel.app/",
     githubUrl: "https://github.com/jayvie2007/finflow",
   },
   {
@@ -115,78 +116,102 @@ const projects = [
   },
 ];
 
+const slug = (title) => title.toLowerCase().replace(/\s+/g, "-");
+const hasLink = (url) => url && url !== "#";
+
 export const ProjectSection = () => {
   return (
     <section id="projects" className="py-24 px-4 relative">
       <div className="container mx-auto max-w-5xl">
-        <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center">
-          Featured <span className="text-primary"> Projects</span>
-        </h2>
+        <SectionHeading index="03" name="projects" comment="things i've built" />
 
-        <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
-          Here are some of my recent projects. Each project was carefully
-          crafted with attention to detail, performance, and user experience.
+        <p className="text-left font-mono text-sm text-muted-foreground mb-10 max-w-2xl">
+          <span className="text-primary">$</span> ls -la ./projects{" "}
+          <span className="text-syn-comment">
+            # {projects.length} items, crafted with attention to detail,
+            performance and user experience
+          </span>
         </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {projects.map((project, key) => (
-            <div
-              key={key}
-              className="group bg-card rounded-lg overflow-hidden shadow-xs card-hover"
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {projects.map((project) => (
+            <article
+              key={project.id}
+              className="group window card-hover flex flex-col text-left"
             >
-              <div className="h-48 overflow-hidden">
+              <div className="window-bar">
+                <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
+                <span className="ml-2 truncate">~/projects/{slug(project.title)}</span>
+              </div>
+
+              <div className="h-44 overflow-hidden border-b border-border">
                 <img
                   src={project.image}
                   alt={project.title}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  loading="lazy"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
 
-              <div className="p-6">
-                <div className="flex flex-wrap gap-2 mb-4">
+              <div className="p-5 flex flex-col flex-1">
+                <h3 className="font-mono text-lg font-bold mb-2">
+                  <span className="text-primary">&gt; </span>
+                  {project.title}
+                </h3>
+                <p className="text-muted-foreground text-sm mb-4 line-clamp-4 group-hover:line-clamp-none">
+                  {project.description}
+                </p>
+
+                <div className="flex flex-wrap gap-x-3 gap-y-1 mb-4 font-mono text-xs text-syn-prop">
                   {project.tags.map((tag) => (
-                    <span className="px-2 py-1 text-xs font-medium rounded-full border bg-primary/20 text-secondary-foreground">
-                      {tag}
-                    </span>
+                    <span key={tag}>#{tag.toLowerCase().replace(/\s+/g, "-")}</span>
                   ))}
                 </div>
 
-                <h3 className="text-xl font-semibold mb-1">{project.title}</h3>
-                <p className="text-muted-foreground text-sm mb-4">
-                  {project.description}
-                </p>
-                <div className="flex justify-between items-center">
-                  <div className="flex space-x-3">
+                <div className="mt-auto flex gap-4 font-mono text-xs">
+                  {hasLink(project.demoUrl) && (
                     <a
-                      className="text-foreground/80 hover:text-primary transition-colors duration-300"
+                      className="flex items-center gap-1.5 text-muted-foreground hover:text-primary transition-colors"
                       target="_blank"
+                      rel="noopener noreferrer"
                       href={project.demoUrl}
                     >
-                      <ExternalLink size={20} />
+                      <ExternalLink size={14} /> live
                     </a>
+                  )}
+                  {hasLink(project.githubUrl) && (
                     <a
-                      className="text-foreground/80 hover:text-primary transition-colors duration-300"
+                      className="flex items-center gap-1.5 text-muted-foreground hover:text-primary transition-colors"
                       target="_blank"
+                      rel="noopener noreferrer"
                       href={project.githubUrl}
                     >
-                      <Github size={20} />
+                      <Github size={14} /> source
                     </a>
-                  </div>
+                  )}
+                  {!hasLink(project.demoUrl) && !hasLink(project.githubUrl) && (
+                    <span className="text-syn-comment">// private repo</span>
+                  )}
                 </div>
               </div>
-            </div>
+            </article>
           ))}
         </div>
 
-        <div className="text-center mt-12">
+        <div className="mt-12 text-left">
           <a
-            className="cosmic-button w-fit flex items-center mx-auto gap-2"
+            className="code-button"
             target="_blank"
+            rel="noopener noreferrer"
             href="https://www.github.com/jayvie2007"
           >
-            Check My Github <ArrowRight size={16} />
+            git clone github.com/jayvie2007 <ArrowRight size={16} />
           </a>
         </div>
+
+        <SectionEnd />
       </div>
     </section>
   );
