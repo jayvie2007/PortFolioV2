@@ -19,6 +19,8 @@
 
   --color-card: var(--card);
   --color-titlebar: var(--titlebar);
+  --color-destructive: #b42318;
+  --color-destructive-foreground: #ffffff;
 
   /* syntax colors */
   --color-syn-keyword: var(--syn-keyword);

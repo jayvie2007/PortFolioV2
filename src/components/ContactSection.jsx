@@ -32,23 +32,76 @@ const socials = [
 const inputClass =
   "w-full bg-transparent border-0 border-b border-border px-0 py-2 font-mono text-sm text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:border-primary transition-colors";
 
+const CONTACT_EMAIL = "jayvief.deleon@gmail.com";
+// Web3Forms access key (public by design). Set VITE_WEB3FORMS_ACCESS_KEY in
+// .env.local and in your hosting provider's environment variables.
+const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
+
+/** Fallback when no form service is configured: open the visitor's mail app. */
+const openMailClient = ({ name, email, message }) => {
+  const subject = `Portfolio message from ${name}`;
+  const body = `${message}\n\n-- \n${name} <${email}>`;
+  window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+    subject,
+  )}&body=${encodeURIComponent(body)}`;
+};
+
 export const ContactSection = () => {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const form = e.currentTarget;
-    setIsSubmitting(true);
+    const data = Object.fromEntries(new FormData(form));
 
-    setTimeout(() => {
+    // Honeypot: real visitors never fill this hidden field.
+    if (data.botcheck) return;
+
+    if (!WEB3FORMS_KEY) {
+      openMailClient(data);
+      toast({
+        title: "Opening your email app",
+        description: `Your message is ready to send to ${CONTACT_EMAIL}.`,
+      });
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject: `Portfolio message from ${data.name}`,
+          from_name: "JevTheDev Portfolio",
+          name: data.name,
+          email: data.email,
+          replyto: data.email,
+          message: data.message,
+        }),
+      });
+      const result = await res.json().catch(() => ({}));
+      if (!res.ok || !result.success) {
+        throw new Error(result.message || `Request failed (${res.status})`);
+      }
+
       toast({
         title: "Message sent!",
         description: "Thank you for your message. I'll get back to you soon.",
       });
       form.reset();
+    } catch (err) {
+      console.error("Contact form error:", err);
+      toast({
+        variant: "destructive",
+        title: "Message not sent",
+        description: `Something went wrong. Please email me directly at ${CONTACT_EMAIL}.`,
+      });
+    } finally {
       setIsSubmitting(false);
-    }, 1500);
+    }
   };
 
   return (
@@ -113,6 +166,14 @@ export const ContactSection = () => {
 
           <CodeWindow title="send_message.sh">
             <form onSubmit={handleSubmit} className="space-y-5 font-mono text-sm">
+              <input
+                type="checkbox"
+                name="botcheck"
+                className="hidden"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+              />
               <div>
                 <label htmlFor="name" className="block text-primary mb-1">
                   $ read name
